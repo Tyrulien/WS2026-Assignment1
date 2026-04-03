@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+  fastapi:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+  newman:
+    image: postman/newman:ubuntu
+    volumes:
+      - .:/etc/newman
+    command: run /etc/newman/tests.json
+    depends_on:
+      - fastapi

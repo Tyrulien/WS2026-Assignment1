@@ -1,0 +1,26 @@
+{
+  "info": {
+    "name": "FastAPI CI Integration Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item":[
+    {
+      "name": "GetAll Test",
+      "request": { "url": "http://fastapi:8000/getAll", "method": "GET" },
+      "event": [ { "listen": "test", "script": { "exec":[ "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });" ] } } ]
+    },
+    {
+      "name": "GetSingle Valid Test",
+      "request": { "url": "http://fastapi:8000/getSingleProduct?id=1001", "method": "GET" },
+      "event": [ { "listen": "test", "script": { "exec":[ "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });" ] } } ]
+    },
+    {
+      "name": "Add Product Post Event",
+      "request": {
+        "url": "http://fastapi:8000/addNew", "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"ProductID\":9001, \"Name\":\"Jenkins Test Component\", \"UnitPrice\":15.0, \"StockQuantity\":5, \"Description\":\"Automated Integration\"}" }
+      },
+      "event": [ { "listen": "test", "script": { "exec":[ "pm.test('Status is 200 upon creation', function(){ pm.response.to.have.status(200); });" ] } } ]
+    }
+  ]
+}
